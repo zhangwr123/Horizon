@@ -140,11 +140,11 @@
           "category": "exchange"
         },
         {
-          "channel": "wublockchain",
+          "channel": "wublockchainenglish",
           "enabled": true,
           "fetch_limit": 30,
           "profile": "crypto-news",
-          "category": "crypto-news-cn"
+          "category": "crypto-news-wu"
         }
       ]
     },
