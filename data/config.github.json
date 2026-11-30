@@ -138,6 +138,13 @@
           "fetch_limit": 30,
           "profile": "crypto-news",
           "category": "exchange"
+        },
+        {
+          "channel": "wublockchain",
+          "enabled": true,
+          "fetch_limit": 30,
+          "profile": "crypto-news",
+          "category": "crypto-news-cn"
         }
       ]
     },
