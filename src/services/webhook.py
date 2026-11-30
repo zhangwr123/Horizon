@@ -251,6 +251,8 @@ def redact_url(url: str) -> str:
         "/services/"
     ):
         path = "/services/<redacted>"
+    elif host == "api.telegram.org":
+        path = re.sub(r"(?i)^/(file/)?bot[^/]+", r"/\1bot<redacted>", path)
 
     return urlunsplit((parts.scheme, parts.netloc, path, "", ""))
 
