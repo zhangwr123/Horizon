@@ -22,11 +22,11 @@
         "topic_dedup": true
       },
       "crypto-news": {
-        "threshold": 7.0,
+        "threshold": 6.0,
         "topic_dedup": true
       },
       "seo-news": {
-        "threshold": 7.0,
+        "threshold": 6.0,
         "topic_dedup": true
       }
     }
@@ -116,57 +116,16 @@
         "content_extractor": "trafilatura"
       },
       {
-        "name": "Search Engine Land",
-        "url": "https://searchengineland.com/feed",
+        "name": "Google Search Status Dashboard",
+        "url": "https://status.search.google.com/en/feed.atom",
         "enabled": true,
         "category": "seo",
         "profile": "seo-news"
       }
     ],
     "reddit": {
-      "enabled": true,
-      "subreddits": [
-        {
-          "subreddit": "ClaudeAI",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 100,
-          "profile": "tech-news",
-          "category": "ai-community"
-        },
-        {
-          "subreddit": "LocalLLaMA",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 100,
-          "profile": "tech-news",
-          "category": "ai-community"
-        },
-        {
-          "subreddit": "OpenAI",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 100,
-          "profile": "tech-news",
-          "category": "ai-community"
-        },
-        {
-          "subreddit": "algotrading",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 30,
-          "profile": "crypto-news",
-          "category": "quant"
-        }
-      ],
+      "enabled": false,
+      "subreddits": [],
       "users": [],
       "fetch_comments": 10
     },
@@ -181,6 +140,15 @@
           "category": "exchange"
         }
       ]
+    },
+    "google_news": {
+      "enabled": true,
+      "query": "\"Google core update\" OR \"Google spam update\" OR \"Search Console\" OR \"Merchant Center\" OR \"AI Overviews\" OR \"Google algorithm update\"",
+      "language": "en",
+      "country": "US",
+      "max_results": 15,
+      "category": "seo",
+      "profile": "seo-news"
     }
   },
   "collection": {
