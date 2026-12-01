@@ -2,8 +2,9 @@ name: Daily Horizon Summary
 
 on:
   schedule:
-    # GitHub cron uses UTC. 23:00 UTC = 07:00 Singapore time (also DeepSeek off-peak).
-    - cron: '0 23 * * *'
+    # GitHub cron uses UTC. 22:41 UTC = 06:41 Singapore time (DeepSeek off-peak).
+    # Off the top of the hour, when GitHub's scheduler is busiest and drops/delays runs.
+    - cron: '41 22 * * *'
   workflow_dispatch:      # Allow manual trigger from the Actions tab
 
 jobs:
