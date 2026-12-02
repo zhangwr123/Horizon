@@ -8,7 +8,34 @@ on:
   workflow_dispatch:      # Allow manual trigger from the Actions tab
 
 jobs:
+  # GitHub's scheduler for this repo is unreliable, so a daily backup check may
+  # start the run by hand. If the scheduled run then fires late, skip it instead
+  # of sending the same briefing twice. Manual runs always go ahead.
+  guard:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          since=$(date -u -d '-12 hours' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/daily-summary.yml/runs" \
+                -f created=">=$since" \
+                --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }})
+                       | select(.conclusion == \"success\" or .status == \"in_progress\" or .status == \"queued\")] | length")
+          echo "Other successful or running briefings since $since: $n"
+          if [ "$n" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+
   daily-summary:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
